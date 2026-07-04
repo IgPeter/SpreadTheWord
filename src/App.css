@@ -1,0 +1,311 @@
+:root {
+  --primary: #d98e04; /* Gold accent */
+  --secondary: #0d0d0d; /* Dark background */
+  --text: #ffffff; /* White text */
+  --card-bg: #1a1a1a; /* Slightly lighter dark */
+  --hover-bg: #333333;
+}
+
+.light-mode {
+  --primary: #d98e04;
+  --secondary: #ffffff; /* White background */
+  --text: #0d0d0d; /* Dark text */
+  --card-bg: #f5f5f5; /* Light gray */
+  --hover-bg: #e0e0e0;
+}
+
+body {
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--secondary);
+  color: var(--text);
+}
+
+.app {
+  max-width: 1200px;
+  width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.mode-toggle {
+  display: flex;
+  padding: 16px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.mode-toggle button {
+  padding: 13px 18px;
+  font-size: 0.8rem;
+}
+
+h1 {
+  font-family: "Playfair Display", serif; /* Elegant serif */
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin: 0;
+}
+
+.app-subtitle {
+  font-family: "Roboto", sans-serif; /* Modern sans-serif */
+  font-size: 1rem;
+  color: var(--text);
+  margin: 10px 0;
+}
+
+.app-content {
+  height: 70vh;
+  overflow-y: auto;
+  margin: 80px 0 0 0;
+}
+
+button {
+  background: var(--primary);
+  color: var(--secondary);
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.file-card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  transition: background 0.3s;
+}
+
+.file-card:hover {
+  background: var(--hover-bg);
+}
+
+.icon {
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+.preview {
+  max-width: 100%;
+  max-height: 150px;
+  border-radius: 5px;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin: 10px 0;
+}
+
+p {
+  margin: 5px 0;
+  font-size: 0.9rem;
+}
+
+a {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: var(--primary);
+  color: var(--secondary);
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+/*Adding styles for the list*/
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.file-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon {
+  font-size: 24px;
+}
+
+.file-info h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.file-info p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.download-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+/* Ended styles for the list */
+
+/* ===== MOBILE FIRST BASE ===== */
+@media (max-width: 600px) {
+  .app {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+
+  .app-content {
+    height: auto;
+    max-height: 70vh;
+    margin-top: 40px;
+  }
+
+  /* Header scales nicely */
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .app-subtitle {
+    font-size: 0.9rem;
+  }
+
+  /* File list becomes stacked */
+  .file-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  /* Left section full width */
+  .file-left {
+    width: 100%;
+  }
+
+  /* Download button full width for easy tapping */
+  .download-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+
+  /* Make icons slightly smaller on phones */
+  .icon {
+    font-size: 15px;
+  }
+
+  /* Prevent text overflow */
+  .file-info h3 {
+    font-size: 15px;
+    word-break: break-word;
+  }
+
+  .mode-toggle button {
+    padding: 10px 15px;
+    font-size: 0.8rem;
+  }
+
+  .file-info p {
+    font-size: 11px;
+    word-break: break-word;
+  }
+
+  /* Improve scrolling feel on mobile */
+  .app-content {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+/* ===== SMALL PHONES (≤ 480px) ===== */
+
+@media (max-width: 480px) {
+  .app {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .app-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .file-row {
+    padding: 14px;
+  }
+
+  .file-info p {
+    font-size: 0.8rem;
+  }
+
+  button {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ===== TABLETS (481px — 900px) ===== */
+
+@media (min-width: 481px) and (max-width: 900px) {
+  .app {
+    width: 95%;
+  }
+
+  .file-row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .download-btn {
+    width: auto;
+  }
+}
+
+/* ===== LARGE SCREENS (≥ 901px) ===== */
+
+@media (min-width: 901px) {
+  .app {
+    width: 1100px;
+  }
+
+  .file-row {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 600px) {
+  .file-grid {
+    grid-template-columns: 1fr;
+  }
+}
